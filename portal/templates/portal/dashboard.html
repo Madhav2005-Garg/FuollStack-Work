@@ -1,0 +1,17 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2 style="margin: 0 0 8px 0;">Dashboard</h2>
+<p class="muted" style="margin: 0 0 22px 0;">Manage your examination details with a single form submission.</p>
+    
+<div class="actions">
+    <a href="{% url 'fill_form' %}" class="btn btn-primary">Fill Exam Form</a>
+
+    <form action="{% url 'logout' %}" method="post" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline">Logout</button>
+    </form>
+    </div>
+{% endblock %}

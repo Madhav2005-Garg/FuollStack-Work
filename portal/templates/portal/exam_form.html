@@ -1,0 +1,44 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Fill Exam Form{% endblock %}
+
+{% block content %}
+<div style="max-width: 620px; margin: 0 auto;">
+    <h2 style="margin: 0 0 8px 0;">Examination Form</h2>
+    <p class="muted" style="margin: 0 0 24px 0;">Fill all fields and submit to save your details.</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-row">
+            <label>Full Name</label>
+            {{ form.full_name }}
+        </div>
+
+        <div class="form-row">
+            <label>Course</label>
+            {{ form.course }}
+        </div>
+
+        <div class="form-row">
+            <label>Academic Year</label>
+            {{ form.year }}
+        </div>
+
+        <div class="form-row">
+            <label>Permanent Address</label>
+            {{ form.address }}
+        </div>
+
+        <div class="form-row">
+            <label>Phone Number</label>
+            {{ form.phone_number }}
+        </div>
+
+        <div class="actions" style="margin-top: 20px;">
+            <button type="submit" class="btn btn-primary">Submit Form</button>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline">Back</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

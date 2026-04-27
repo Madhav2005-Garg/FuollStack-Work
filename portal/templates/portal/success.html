@@ -1,0 +1,12 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Success{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 8px 0;">
+    <h2 style="margin: 0 0 10px 0;">Form Saved Successfully</h2>
+    <p class="muted" style="margin: 0 0 20px 0;">Your examination details have been recorded.</p>
+    
+    <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}
